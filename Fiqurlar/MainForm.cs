@@ -40,7 +40,7 @@ public class MainForm : Form
         BuildToolStrip();
         BuildPalette();
 
-        // Sıra vacibdir: əvvəl Fill, sonra Bottom və Top
+      
         Controls.Add(canvas);
         Controls.Add(palette);
         Controls.Add(toolStrip);
@@ -58,7 +58,7 @@ public class MainForm : Form
         UpdateTitle();
     }
 
-    // ---------- İnterfeys ----------
+   
 
     private void BuildToolStrip()
     {
@@ -195,7 +195,7 @@ public class MainForm : Form
         palette.Controls.Add(hint);
     }
 
-    // ---------- Alətlər və rənglər ----------
+   
 
     private void SelectTool(ToolType type)
     {
@@ -222,7 +222,7 @@ public class MainForm : Form
         var s = canvas.Selected;
         if (s == null) return;
 
-        // Seçilmiş fiqurun xassələrini interfeysdə göstər
+     
         updatingUi = true;
         pnlColor1.BackColor = s.OutlineColor;
         pnlColor2.BackColor = s.FillColor;
@@ -235,7 +235,7 @@ public class MainForm : Form
         updatingUi = false;
     }
 
-    // ---------- Fayl əməliyyatları ----------
+  
 
     private void SaveFile(bool saveAs)
     {
@@ -307,7 +307,6 @@ public class MainForm : Form
         }
     }
 
-    // ---------- Digər ----------
 
     private void SetDirty(bool value)
     {
