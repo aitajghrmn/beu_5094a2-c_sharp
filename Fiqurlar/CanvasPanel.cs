@@ -12,7 +12,7 @@ public enum ToolType
     Line
 }
 
-/// <summary>Fiqurların çəkildiyi və mouse ilə dəyişdirildiyi panel.</summary>
+
 public class CanvasPanel : Panel
 {
     private const int HandleSize = 8;
@@ -23,7 +23,7 @@ public class CanvasPanel : Panel
     public ShapeItem? Selected { get; private set; }
     public ToolType Tool { get; set; } = ToolType.Select;
 
-    // Yeni çəkilən fiqurlar üçün standart dəyərlər
+  
     public Color DefaultOutline { get; set; } = Color.Red;
     public Color DefaultFill { get; set; } = Color.White;
     public bool DefaultFilled { get; set; }
@@ -45,7 +45,6 @@ public class CanvasPanel : Panel
         BackColor = Color.White;
     }
 
-    // ---------- Ümumi metodlar ----------
 
     public void LoadShapes(List<ShapeItem> shapes)
     {
@@ -127,7 +126,6 @@ public class CanvasPanel : Panel
         bmp.Save(path, ImageFormat.Png);
     }
 
-    // ---------- Seçim ----------
 
     private void SetSelected(ShapeItem? item)
     {
@@ -137,7 +135,6 @@ public class CanvasPanel : Panel
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    // ---------- Çəkmə ----------
 
     protected override void OnPaint(PaintEventArgs e)
     {
@@ -163,7 +160,7 @@ public class CanvasPanel : Panel
         }
     }
 
-    // ---------- Tutacaqlar (resize nöqtələri) ----------
+ 
 
     private static Rectangle[] GetHandleRects(Rectangle r)
     {
@@ -171,14 +168,14 @@ public class CanvasPanel : Panel
         int cy = r.Top + r.Height / 2;
         var pts = new[]
         {
-            new Point(r.Left, r.Top),   // 0 sol-yuxarı
-            new Point(cx, r.Top),       // 1 yuxarı
-            new Point(r.Right, r.Top),  // 2 sağ-yuxarı
-            new Point(r.Right, cy),     // 3 sağ
-            new Point(r.Right, r.Bottom), // 4 sağ-aşağı
-            new Point(cx, r.Bottom),    // 5 aşağı
-            new Point(r.Left, r.Bottom),  // 6 sol-aşağı
-            new Point(r.Left, cy)       // 7 sol
+            new Point(r.Left, r.Top),  
+            new Point(cx, r.Top),      
+            new Point(r.Right, r.Top),  
+            new Point(r.Right, cy),     
+            new Point(r.Right, r.Bottom), 
+            new Point(cx, r.Bottom),    
+            new Point(r.Left, r.Bottom),  
+            new Point(r.Left, cy)      
         };
         return pts
             .Select(p => new Rectangle(p.X - HandleSize / 2, p.Y - HandleSize / 2, HandleSize, HandleSize))
@@ -231,14 +228,14 @@ public class CanvasPanel : Panel
             Math.Max(l, r), Math.Max(t, b));
     }
 
-    // ---------- Mouse hadisələri ----------
+    
 
     protected override void OnMouseDown(MouseEventArgs e)
     {
         base.OnMouseDown(e);
         if (e.Button != MouseButtons.Left) return;
 
-        // 1) Yeni fiqur çəkmək
+  
         if (Tool != ToolType.Select)
         {
             var type = Tool switch
@@ -265,7 +262,7 @@ public class CanvasPanel : Panel
             return;
         }
 
-        // 2) Seçilmiş fiqurun tutacağı → ölçünü dəyiş
+        
         int h = HitHandle(e.Location);
         if (h >= 0 && Selected != null)
         {
@@ -275,7 +272,7 @@ public class CanvasPanel : Panel
             return;
         }
 
-        // 3) Fiqur seç və yerini dəyiş
+        
         var hit = Shapes.LastOrDefault(s => s.HitTest(e.Location));
         SetSelected(hit);
         if (hit != null)
@@ -339,7 +336,7 @@ public class CanvasPanel : Panel
 
         if (oldMode == DragMode.Creating)
         {
-            // Çox kiçik (təsadüfi klik) fiqurları sil
+            
             if (Selected != null && Selected.Width < 3 && Selected.Height < 3)
             {
                 Shapes.Remove(Selected);
