@@ -11,7 +11,7 @@ public enum ShapeType
     Line
 }
 
-/// <summary>Bir fiqurun bütün məlumatları (ölçü, rəng, qalınlıq). JSON olaraq saxlanılır.</summary>
+
 public class ShapeItem
 {
     [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -27,7 +27,7 @@ public class ShapeItem
     public bool Filled { get; set; }
     public int LineWidth { get; set; } = 3;
 
-    /// <summary>Yalnız xətt üçün: true olsa sol-alt → sağ-üst çəkilir.</summary>
+
     public bool Flip { get; set; }
 
     [JsonIgnore]
@@ -112,7 +112,7 @@ public class ShapeItem
         }
     }
 
-    /// <summary>Mouse bu fiqurun üstündədirmi?</summary>
+
     public bool HitTest(Point p)
     {
         int tol = Math.Max(4, LineWidth / 2 + 3);
